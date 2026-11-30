@@ -1,0 +1,111 @@
+---
+title: "Naruto Storm 4 (OpenStorm4) Guide"
+sidebar_position: 33
+description: "A guide for setting up OpenStorm4 on Xbox Dev Mode."
+tags:
+  - guides
+  - ports
+  - xbox
+slug: openstorm4-guide
+---
+
+OpenStorm4 lets you play the Steam version of *Naruto Shippuden: Ultimate Ninja Storm 4* on a Series S or Series X in Dev Mode. It supports mods and has a 60 FPS option.
+
+### Requirements
+
+- An Xbox Series S or Series X in [Developer Mode](/docs/xbox-setup/xbox-developer-mode-setup).
+- Your own copy of the Steam game. You'll need about 46 GB for the game files.
+- A USB drive or enough internal storage to copy the game to your Xbox.
+
+### Install OpenStorm4
+
+1. Download `OpenStorm4.appx` from the project's GitHub Releases page.
+2. Open the Xbox Device Portal and go to **My games & apps**.
+3. Select **Add** and install `OpenStorm4.appx`.
+
+### Game Files
+
+Copy the whole Steam game folder, including `NSUNS4.exe` and `data_win32`. Name the copy `Storm4`.
+
+### Internal Storage Setup
+
+Place the folder in `D:\DevelopmentFiles`. The executable should be at:
+
+```text
+D:\DevelopmentFiles\Storm4\NSUNS4.exe
+```
+
+### External Storage Setup
+
+Place the folder at the root of the USB drive. If the drive is `E:`, the executable should be at:
+
+```text
+E:\Storm4\NSUNS4.exe
+```
+
+Copying the whole game to a USB drive from your PC is usually quicker than uploading it through Device Portal. Plug the drive into your Xbox before opening OpenStorm4.
+
+The launcher checks internal storage first, then USB drives. It shows which copy it found.
+
+### First Launch
+
+Launch **OpenStorm4** from Dev Mode. Press any button or key to stop the five-second countdown. Select **VERIFY** to check the files and see which game version you have.
+
+- **Controller:** D-pad to move, **A** to select, **B** to go back, and **X** to reset to defaults.
+- **Keyboard:** Arrow keys or **WASD** to move, **Enter** or **Space** to select, and **Esc** or **Backspace** to go back.
+
+You can use up to four controllers with rumble. The first one is player 1. USB and Bluetooth keyboards work in-game, with key bindings in the game's options.
+
+### Settings
+
+- **Frame rate:** Choose 30 or 60 FPS.
+- **NO-WAIT:** Leave this on for better performance.
+- **Lazy memory:** Lower values use less RAM.
+- **DLC:** Show or hide DLC content.
+- **Modding API:** Turn this on if you're using NS4 Modding API mods.
+
+When playing from internal storage, OpenStorm4 creates `config.ini` in the `Storm4` folder on first launch. When playing from USB, the config stays in the app and saves go to `D:\DevelopmentFiles\OpenStorm4Data\save`.
+
+### Mods
+
+#### Loose Files
+
+Copy the mod files into `Storm4\data_win32` and keep the subfolders from the download. Back up any game files the mod replaces so you can restore them later.
+
+#### NS4 Modding API
+
+1. Use **VERIFY** in the launcher to check your game version. Download **1.4a** for game version **1.08** or **1.7b** for **1.09** from the [NS4 Modding API releases](https://github.com/zealottormunds/ns4moddingapi/releases).
+2. Extract the archive directly into `Storm4`. Replace the game's `d3dcompiler_47.dll` with the one from the API. OpenStorm4 ignores the original DLL.
+3. Open `Storm4\moddingapi\config.ini` and set `EnableConsole=0` to disable the modding console.
+4. Put each mod in its own folder under `Storm4\moddingapi\mods`:
+
+   ```text
+   Storm4\moddingapi\mods\<ModName>\
+   ├── info.txt
+   └── *.cpk
+   ```
+
+5. Open **MODS** in the launcher, turn on **Modding API**, and enable the mods you want to use. Press **B** to go back, then select **PLAY**.
+
+The optional `info.txt` is one line in the format `Name|Description|Author`. The launcher uses it to show the mod's name and description. When you disable a mod, the launcher adds `_off` to its folder name.
+
+### Troubleshooting
+
+| Problem | What to check |
+| --- | --- |
+| `NSUNS4.exe` was not found | Check for `Storm4\NSUNS4.exe`. If you copied the whole Steam folder, make sure it isn't nested inside a second `Storm4` folder. |
+| USB drive was not found | Check how many drives the launcher sees. If it shows none, reconnect the drive and check its format. |
+| Loading gets stuck | The app should restart on its own. Close and reopen it if it gets stuck again. |
+| A stage crashes | Turn off **DLC** in **SETTINGS**. |
+| API mods aren't loading | Check that **Modding API** is enabled and that the API release matches your game version. |
+
+Open **File Explorer** in Xbox Device Portal and go to the app's **LocalState** folder for logs. `current.log` is from the latest run and `previous.log` is from the run before it. Include `current.log` when asking for help.
+
+### Game Mode Compatibility
+
+| Mode | Status |
+| --- | --- |
+| Adventure | Crashes when it runs out of RAM. |
+| Proto Tbl | Experimental. |
+| Free Battle | Works. Version 1.08 has fewer bugs. |
+| Story Mode | The first mission (Hashirama vs. Madara) crashes. To replay it, select **Play this episode to the end**. |
