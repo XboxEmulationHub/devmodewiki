@@ -1,0 +1,211 @@
+---
+title: Naruto Storm 4 (OpenStorm4)
+description: Run Naruto Shippuden Ultimate Ninja Storm 4 (PC) on Xbox Dev Mode with OpenStorm4, plus how to install mods and the NS4 Modding API.
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Naruto Storm 4 on Xbox (OpenStorm4)
+
+OpenStorm4 runs the **PC (Steam) version** of *Naruto Shippuden: Ultimate Ninja Storm 4* on an Xbox in Developer Mode, with mods and a 60 fps target.
+
+:::info What you need
+- An Xbox Series S or X in **Developer Mode** (see [Xbox Developer Mode Setup](/docs/xbox-setup/xbox-developer-mode-setup))
+- Your own copy of the **PC game** (about 46 GB). No game files are provided.
+- A USB drive **or** a way to copy large files to the console
+:::
+
+## 1. Install the app
+
+1. Download `OpenStorm4.appx` from the project's **Releases** page on GitHub.
+2. Open the **Xbox Device Portal** in a browser and go to **My games & apps**.
+3. Choose **Add**, select `OpenStorm4.appx`, and install it.
+4. OpenStorm4 now shows in the console's app list.
+
+## 2. Put the game files
+
+Copy the **whole PC game folder** (the one that contains `NSUNS4.exe`) and name it **`Storm4`**. Pick one place:
+
+<Tabs groupId="game-location">
+  <TabItem value="internal" label="Internal storage" default>
+
+Put the folder here:
+
+```text
+D:\DevelopmentFiles\Storm4
+```
+
+  </TabItem>
+  <TabItem value="usb" label="USB drive">
+
+Put a folder named `Storm4` in the **root** of the drive, for example:
+
+```text
+E:\Storm4
+```
+
+Plug the drive into the console before you start OpenStorm4.
+
+  </TabItem>
+</Tabs>
+
+OpenStorm4 checks internal storage first, then every USB drive. The launcher shows which one it found.
+
+:::tip Copying 46 GB
+The Device Portal file explorer is fine for small files (mods, `config.ini`) but slow for the whole game. A USB drive is the easiest way. Plug it in, copy the folder, then plug it into the console.
+:::
+
+After this the folder looks like this:
+
+```text
+Storm4\
+├─ NSUNS4.exe
+├─ data_win32\            (the game's own data)
+├─ (the rest of the PC game files)
+└─ config.ini             (created by OpenStorm4 on the first start)
+```
+
+## 3. First start
+
+Open OpenStorm4. The launcher menu appears with **PLAY / VERIFY / MODS / SETTINGS / QUIT**.
+
+- The game starts by itself after **5 seconds**. Press any button or key to stay in the menu.
+- **VERIFY** checks that the game files are found and shows the game version (1.08 or 1.09).
+- **Controller:** D-pad to move, **A** to select, **B** to go back, **X** for defaults.
+- **Keyboard:** arrows or WASD to move, **Enter** or **Space** to select, **Esc** or **Backspace** to go back.
+
+Settings are saved in `config.ini` inside `Storm4`. When the game runs from a USB drive, `config.ini` stays inside the app instead, and saves go to `D:\DevelopmentFiles\OpenStorm4Data\save`.
+
+### Settings that matter
+
+| Setting | What it does |
+|---|---|
+| Frame rate | 30 or 60 |
+| NO-WAIT | Big fps gain. Keep it **on**. |
+| Lazy memory | Saves RAM. A smaller number saves more. |
+| DLC | Shows the DLC content. Turn it off if a stage crashes. |
+| Modding API | Loads the NS4 Modding API (see below) |
+
+## 4. Mods
+
+There are two kinds of mods. Check which one your mod is.
+
+### A. Mods for `data_win32` (loose files)
+
+Put the mod's files inside the `data_win32` folder of the game, with the same sub-folders the mod uses:
+
+```text
+Storm4\data_win32\...
+```
+
+Overwrite files when asked. Keep the original file somewhere safe so you can undo the mod.
+
+### B. Mods for the NS4 Modding API
+
+These need the **Modding API** first.
+
+#### Step 1: Download it
+
+Get the release for your game version from the official page:
+[github.com/zealottormunds/ns4moddingapi/releases](https://github.com/zealottormunds/ns4moddingapi/releases)
+
+<Tabs groupId="game-version">
+  <TabItem value="109" label="Game 1.09" default>
+
+Download **Modding API 1.7b** (for Update v1.09).
+
+  </TabItem>
+  <TabItem value="108" label="Game 1.08">
+
+Download **Modding API 1.4a** (for Update v1.08).
+
+  </TabItem>
+</Tabs>
+
+The API must match the game version. VERIFY in the launcher shows your version. The newest release for each version may change, so check the releases page.
+
+#### Step 2: Extract it into `Storm4`
+
+Extract the release **into the root of the `Storm4` folder** and **replace** `d3dcompiler_47.dll` when asked. The API works as a stand-in for that file. After this you have:
+
+```text
+Storm4\
+├─ NSUNS4.exe
+├─ d3dcompiler_47.dll     (now the API's, a small file of about 360 KB)
+└─ moddingapi\
+   ├─ config.ini
+   └─ mods\
+```
+
+:::note
+The original PC game also has a `d3dcompiler_47.dll` (about 4 MB). That one is **not** the API. OpenStorm4 ignores it, so you must replace it with the API's file.
+:::
+
+#### Step 3: Turn the console off
+
+Open `moddingapi\config.ini` and set:
+
+```ini
+EnableConsole=0
+```
+
+The modding console is on by default because the API is made for modders. It is not needed on Xbox.
+
+#### Step 4: Add your mods
+
+Each mod goes in its **own folder** inside `moddingapi\mods`:
+
+```text
+Storm4\moddingapi\mods\<ModName>\
+├─ info.txt        (optional)
+└─ *.cpk
+```
+
+`info.txt` is one line: `Name|Description|Author`. The launcher shows it as the mod's title and description.
+
+#### Step 5: Switch it on in the launcher
+
+1. Open OpenStorm4 and go to **MODS**.
+2. Turn **Modding API** on.
+3. Turn each mod you want on or off with its switch.
+4. Press **B** to go back, then **PLAY**.
+
+A mod folder that ends in `_off` (for example `MyMod_off`) is switched off. The launcher renames the folder when you flip the switch.
+
+## 5. Controllers and keyboard
+
+- Up to **4 controllers** work, with rumble. The first controller is player 1.
+- A **USB or Bluetooth keyboard** works in the launcher and in the game. You can bind keys in the game's own options.
+
+## 6. Logs and troubleshooting
+
+OpenStorm4 writes two logs in the app's **LocalState** folder (Device Portal → File Explorer → the app):
+
+| File | What it is |
+|---|---|
+| `current.log` | This run |
+| `previous.log` | The run before it |
+
+Each log starts with a short summary in plain words: status, result, game folder, settings, problems and key events. The technical lines follow below it. If you ask for help, send `current.log`.
+
+| Problem | Try this |
+|---|---|
+| The launcher says `NSUNS4.exe` was not found | Check the folder is called exactly `Storm4` and contains `NSUNS4.exe`. |
+| USB drive not found | The launcher shows how many USB drives the console sees. If it says none, check the drive format and replug it. |
+| Loading gets stuck | The app restarts itself. If it keeps happening, close and open the app. |
+| A stage crashes | Turn **DLC** off in Settings. |
+| Mods do nothing | Make sure **Modding API** is on and the API version matches the game version. |
+
+## 7. Current status
+
+| Mode | Status |
+|---|---|
+| Adventure | Crashes (runs out of RAM) |
+| Proto Tbl | Experimental |
+| Free Battle | Perfect (game version **1.08** is recommended, fewer bugs) |
+| Story Mode | Perfect |
+
+:::warning Story Mode
+The first mission (Hashirama vs Madara) crashes. If you want to play it again, choose **Play this episode to the end**.
+:::
