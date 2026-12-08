@@ -7,7 +7,37 @@
 // There are various equivalent ways to declare your Docusaurus config.
 // See: https://docusaurus.io/docs/api/docusaurus-config
 
-import {themes as prismThemes} from 'prism-react-renderer';
+import { icon, parse } from '@fortawesome/fontawesome-svg-core';
+import {
+  faArrowLeft,
+  faArrowRight,
+  faChevronDown,
+  faChevronRight,
+  faChevronUp,
+  faHeart,
+  faLink,
+} from '@fortawesome/free-solid-svg-icons';
+import { themes as prismThemes } from 'prism-react-renderer';
+
+function iconMask(definition, transform = undefined) {
+  const rendered = icon(definition, {
+    attributes: { xmlns: 'http://www.w3.org/2000/svg' },
+    transform,
+  });
+  const url = `data:image/svg+xml,${encodeURIComponent(rendered.html[0])}`;
+  return `--wiki-icon-${definition.iconName}: url("${url}");`;
+}
+
+const iconMasks = [
+  iconMask(faArrowLeft),
+  iconMask(faArrowRight),
+  iconMask(faChevronDown),
+  iconMask(faChevronRight),
+  // Infima uses 2rem for menu carets by default.
+  iconMask(faChevronUp, parse.transform('shrink-7')),
+  iconMask(faHeart),
+  iconMask(faLink),
+].join('\n');
 
 function suppressVscodeLanguageserverWebpackWarnings() {
   return {
@@ -58,6 +88,18 @@ const config = {
   },
 
   headTags: [
+    {
+      tagName: 'style',
+      attributes: { id: 'wiki-fontawesome-icons' },
+      innerHTML: `:root {\n${iconMasks}\n}`,
+    },
+    {
+      tagName: 'meta',
+      attributes: {
+        name: 'font-awesome-attribution',
+        content: 'Font Awesome Free by Fonticons, Inc. (https://fontawesome.com), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).',
+      },
+    },
     {
       tagName: 'meta',
       attributes: { name: 'description', content: 'Comprehensive Xbox Developer Mode setup guides, emulation tutorials, and homebrew development resources. Learn to compile emulators and set up Xbox for development.' }
@@ -211,7 +253,7 @@ const config = {
         logo: {
           alt: 'Dev Mode Wiki Logo',
           src: 'img/logo.png',
-          style: {borderRadius: '10px'},
+          style: { borderRadius: '10px' },
           width: 32,
           height: 32,
         },
@@ -358,7 +400,7 @@ const config = {
           width: 32,
           height: 32,
         },
-        copyright: `Copyright © ${new Date().getFullYear()} SternXD. Built with ❤️ using Docusaurus.`,
+        copyright: `Copyright © ${new Date().getFullYear()} SternXD. Built with <span class="wiki-footer-heart" role="img" aria-label="love"></span> using Docusaurus.`,
       },
 
       announcementBar: (() => {
@@ -366,7 +408,7 @@ const config = {
         return enabled ? {
           id: 'announcement-bar',
           content:
-            '⭐ New: Comprehensive guides for compiling emulators and setting up Xbox Developer Mode!',
+            'New: Comprehensive guides for compiling emulators and setting up Xbox Developer Mode!',
           backgroundColor: '#2563eb',
           textColor: '#ffffff',
           isCloseable: true,
@@ -397,7 +439,7 @@ const config = {
       },
 
       mermaid: {
-        theme: {light: 'neutral', dark: 'dark'},
+        theme: { light: 'neutral', dark: 'dark' },
       },
 
       tableOfContents: {

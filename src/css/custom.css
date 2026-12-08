@@ -1,6 +1,8 @@
 /* SPDX-FileCopyrightText: 2025 SternXD */
 /* SPDX-License-Identifier: AGPL-3.0 */
 
+@import "@fortawesome/fontawesome-svg-core/styles.css" layer(fontawesome);
+
 :root {
   --ifm-color-primary: #2563eb;
   --ifm-color-primary-dark: #1d4ed8;
@@ -22,7 +24,7 @@
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
 
-[data-theme='dark'] {
+[data-theme="dark"] {
   --ifm-color-primary: #3b82f6;
   --ifm-color-primary-dark: #2563eb;
   --ifm-color-primary-darker: #1d4ed8;
@@ -78,7 +80,9 @@
   border-radius: 8px;
   background: var(--ifm-color-secondary-lightest);
   border: 1px solid var(--ifm-color-secondary-lighter);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .feature-box:hover {
@@ -86,7 +90,7 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-[data-theme='dark'] .feature-box {
+[data-theme="dark"] .feature-box {
   background: var(--ifm-color-secondary-darkest);
   border: 1px solid var(--ifm-color-secondary-darker);
 }
@@ -107,7 +111,7 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-[data-theme='dark'] .theme-code-block {
+[data-theme="dark"] .theme-code-block {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
@@ -142,3 +146,72 @@ html {
   text-decoration-thickness: 2px;
 }
 
+:root {
+  --ifm-breadcrumb-separator: var(--wiki-icon-chevron-right);
+  --ifm-menu-link-sublist-icon: var(--wiki-icon-chevron-up);
+}
+
+.navbar__toggle,
+.navbar-sidebar__close {
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.breadcrumbs__item:not(:last-child)::after {
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.navbar .dropdown > .navbar__link::after {
+  position: static;
+  width: 0.75em;
+  height: 0.75em;
+  border: 0;
+  vertical-align: -0.04em;
+  background-color: currentColor;
+  mask: var(--wiki-icon-chevron-down) center / contain no-repeat;
+}
+
+.hash-link[href]::before,
+.wiki-footer-heart,
+.pagination-nav__link--prev .pagination-nav__label::before,
+.pagination-nav__link--next .pagination-nav__label::after {
+  display: inline-block;
+  width: 0.875em;
+  height: 0.875em;
+  vertical-align: -0.04em;
+  background-color: currentColor;
+}
+
+.hash-link[href]::before {
+  content: "";
+  mask: var(--wiki-icon-link) center / contain no-repeat;
+}
+
+.wiki-footer-heart {
+  mask: var(--wiki-icon-heart) center / contain no-repeat;
+}
+
+.pagination-nav__link--prev .pagination-nav__label::before {
+  content: "";
+  margin-inline-end: 0.375em;
+  mask: var(--wiki-icon-arrow-left) center / contain no-repeat;
+}
+
+.pagination-nav__link--next .pagination-nav__label::after {
+  content: "";
+  margin-inline-start: 0.375em;
+  mask: var(--wiki-icon-arrow-right) center / contain no-repeat;
+}
+
+.wiki-edit-icon {
+  margin-inline-end: 0.3em;
+  vertical-align: sub;
+}
+
+.wiki-external-link-icon {
+  margin-inline-start: 0.3rem;
+}
