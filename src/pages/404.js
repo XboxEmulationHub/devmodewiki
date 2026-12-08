@@ -5,6 +5,8 @@ import React from 'react';
 import Layout from '@theme/Layout';
 import { useLocation } from '@docusaurus/router';
 import Link from '@docusaurus/Link';
+import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
+import Icon from '@site/src/components/Icon';
 
 export default function NotFound() {
   const location = useLocation();
@@ -40,7 +42,7 @@ export default function NotFound() {
                   className="button button--primary button--lg"
                   to="/docs/intro"
                 >
-                  ← Back to Documentation
+                  <Icon icon={faArrowLeft} size="0.875em" /> Back to Documentation
                 </Link>
               </div>
               <div>

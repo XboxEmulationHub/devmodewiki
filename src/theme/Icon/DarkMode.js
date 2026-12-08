@@ -1,0 +1,7 @@
+// SPDX-FileCopyrightText: 2026 SternXD
+// SPDX-License-Identifier: AGPL-3.0
+
+import { createThemeIcon } from '@site/src/components/Icon';
+import { faMoon } from '@fortawesome/free-solid-svg-icons';
+
+export default createThemeIcon(faMoon, 18);
