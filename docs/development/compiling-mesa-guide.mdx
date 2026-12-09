@@ -1,135 +1,152 @@
 ---
 sidebar_position: 3
-title: How to Compile Mesa for UWP
-description: Complete guide for compiling Mesa graphics library for Universal Windows Platform
+title: Compiling Mesa for UWP
+description: How to compile Mesa for the Universal Windows Platform (UWP)
 slug: compiling-mesa-guide
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# How to Compile Mesa for UWP
+# Compiling mesa-uwp
 
-This guide provides step-by-step instructions for compiling Mesa for the Universal Windows Platform (UWP). This process requires specific versions of tools and some environment configuration.
-
----
+This guide covers compiling mesa-uwp on Windows using MSVC with either the Visual Studio or Ninja backend.
 
 ## 1. Prerequisites
 
-Before you begin, you must install and configure the following software:
-
-* **Visual Studio 2026 Community:** Installed with UWP workloads and components. Follow the [Visual Studio 2026 Setup Guide](/docs/helpful-links/visual-studio-2026-setup) for detailed installation instructions.
-
-* **Git for Windows:**
-    * Download and install Git for Windows: [https://git-scm.com/downloads](https://git-scm.com/downloads). Accept the default installation options unless you have specific preferences.
-* **Python 3.x:** The Meson build system and its dependencies require Python.
-    * Download from the [official Python website](https://www.python.org/downloads/).
-
-    :::caution
-    During installation, make sure to check the box that says **"Add Python to PATH"**.
-    :::
-* **winflexbison:** A port of Flex and Bison for Windows.
-    * Download the `win_flex_bison-2.5.25.zip` from [this release page](https://github.com/lexxmark/winflexbison/releases/tag/v2.5.25).
-* **Custom Meson Executable:** A specific version of the Meson executable is required for this build.
-    * Download the `meson.exe` from [this release page](https://github.com/SternXD/meson-uwp/releases/tag/uwp-1.11.2).
-* **Required Python Packages:** You'll need to install a few packages using Python's package manager, pip.
-    * `pyyaml`
-    * `packaging`
-    * `setuptools`
-    * `mako`
-
----
+- **Visual Studio 2026**
+  - Desktop development with C++
+  - Universal Windows Platform development
+  - See the [Visual Studio 2026 Setup Guide](/docs/helpful-links/visual-studio-2026-setup).
+- **[Git for Windows](https://git-scm.com/downloads)**
+- **[Python 3](https://www.python.org/downloads/)**
+- **[winflexbison 2.5.26](https://github.com/lexxmark/winflexbison/releases/tag/v2.5.26)**
+- **[Meson-UWP 1.12.1](https://github.com/XboxEmulationHub/meson/releases/tag/uwp-1.12.1)**
 
 ## 2. Environment Setup
 
-Follow these steps carefully to set up your build environment.
+### Install Python Dependencies
 
-### Step 1: Install Python and Pip Packages
-
-1.  Install Python if you haven't already, ensuring it's added to your system's PATH.
-2.  Open a **PowerShell** or **Windows Terminal** window.
-3.  Install the required packages by running the following command:
-    ```powershell
-    pip3 install pyyaml packaging setuptools mako
-    ```
-
-### Step 2: Prepare Tools Directory
-
-1.  Create a new folder on your C: drive named `C:\uwp_tools`.
-2.  Download `meson.exe` and place it directly inside `C:\uwp_tools`.
-3.  Extract the contents of the `win_flex_bison-2.5.25.zip` file you downloaded into the `C:\uwp_tools` folder. This will create a subfolder, and the path to the executables should be `C:\uwp_tools\win_flex_bison-2.5.25\`.
-
-### Step 3: Update Environment Variables
-
-To allow the system to find `meson`, `flex`, and `bison` from any command line, you need to add their locations to the PATH.
-
-1.  Press `Win + S` and search for "Edit the system environment variables".
-2.  Click the "Environment Variables..." button.
-3.  In the "System variables" section, find and select the `Path` variable, then click "Edit...".
-4.  Click "New" and add the path: `C:\uwp_tools`
-5.  Click "New" again and add the path: `C:\uwp_tools\win_flex_bison-2.5.25`
-6.  Click OK to close all windows. You may need to restart your PowerShell or Windows Terminal for the changes to take effect.
-
----
-
-## 3. Cloning the Mesa-UWP Repository
-
-1.  Open a new **PowerShell** or **Windows Terminal** window.
-2.  Navigate to the directory where you want to store the project (e.g., `C:\dev`).
-3.  Clone the repository using the following command:
+Make sure Python is added to your PATH and run the following command:
 
 ```powershell
-git clone -b uwp-26.2.0 https://github.com/SternXD/mesa-uwp.git
+python -m pip install pyyaml packaging setuptools mako
 ```
----
 
-## 4. Compilation Process
+### Set Up the Build Tools
 
-1.  Open a **Developer PowerShell for VS** or **x64 Native Tools Command Prompt for VS** (search for it in the Start Menu) so that the MSVC compiler environment and tools are loaded.
+1. Create a directory at `C:\uwp_tools`.
+2. Download `meson.exe` and place it in `C:\uwp_tools`.
+3. Extract `win_flex_bison-2.5.26.zip` into `C:\uwp_tools`.
 
-2.  Navigate to the `mesa-uwp` directory you cloned earlier.
-    ```powershell
-    cd C:\dev\mesa-uwp
-    ```
-3.  **Setup the build.** Run the Meson setup command to generate the build files. This command creates a new directory named `build_release`.
+Your directory should look something like this:
 
-    <Tabs>
-      <TabItem value="powershell" label="PowerShell" default>
+```text
+C:\uwp_tools
+├── meson.exe
+└── win_flex_bison-2.5.26
+    ├── win_bison.exe
+    ├── win_flex.exe
+    └── ...
+```
 
-      ```powershell
-      meson setup build_release --wipe --backend=vs --uwp --buildtype=release `
-      --prefix="C:\mesa_build" `
-      -Dcpp_std=vc++20 `
-      -Dc_args="-D_XBOX_UWP" `
-      -Dcpp_args="-D_XBOX_UWP" `
-      -Db_pch=false `
-      -Dc_winlibs="" `
-      -Dcpp_winlibs=""
-      ```
+### Update PATH
 
-      </TabItem>
-      <TabItem value="cmd" label="Command Prompt (CMD)">
+1. Search for **Edit the system environment variables** in the Start Menu.
+2. Click **Environment Variables**.
+3. Select `Path` and click **Edit**.
+4. Add the following directories:
 
-      ```cmd
-      meson setup build_release --wipe --backend=vs --uwp --buildtype=release ^
-      --prefix="C:\mesa_build" ^
-      -Dcpp_std=vc++20 ^
-      -Dc_args="-D_XBOX_UWP" ^
-      -Dcpp_args="-D_XBOX_UWP" ^
-      -Db_pch=false ^
-      -Dc_winlibs="" ^
-      -Dcpp_winlibs=""
-      ```
+```text
+C:\uwp_tools
+C:\uwp_tools\win_flex_bison-2.5.26
+```
 
-      </TabItem>
-    </Tabs>
-4.  **Compile the project.** Use the Meson compile command, pointing it to your build directory.
-    ```powershell
-    meson compile -C build_release
-    ```
-5.  **Install the compiled files.** This final step will copy the resulting libraries to your selected prefix e.g. `C:\mesa_build`
-    ```powershell
-    meson install -C build_release
-    ```
+Open a new terminal and check that the tools are available:
 
-Then it should all be done. By default, the final, usable files will be placed in `C:\mesa_build` (if you selected that for your prefix) in the `bin`, `include`, `lib`, and `share` directories.
+```powershell
+where.exe meson
+meson --version
+win_flex --version
+win_bison --version
+```
+
+:::caution
+If you already have another version of Meson installed, make sure `C:\uwp_tools` comes before it in your PATH.
+:::
+
+## 3. Clone mesa-uwp
+
+Open a terminal in the directory where you want to clone mesa-uwp and run:
+
+```powershell
+git clone https://github.com/XboxEmulationHub/mesa-uwp.git
+cd mesa-uwp
+```
+
+## 4. Configure the Build
+
+mesa-uwp comes with a Meson machine file (`uwp-x64.ini`) for targeting x64 UWP.
+
+Starting with meson-uwp 1.12.1, UWP is specified through `subsystem = 'uwp'` in the machine file rather than the `--uwp` argument.
+
+The machine file also has the compiler options needed to build mesa-uwp, so they do not need to be passed to Meson manually.
+
+<Tabs>
+  <TabItem value="vs" label="Visual Studio" default>
+
+Open **Developer PowerShell for VS 2026** or **x64 Native Tools Command Prompt for VS 2026** and navigate to the mesa-uwp directory.
+
+Run the following command to configure the build:
+
+```powershell
+meson setup build_release --backend=vs --cross-file uwp-x64.ini --buildtype=release --prefix="C:\mesa_build"
+```
+
+  </TabItem>
+  <TabItem value="ninja" label="Ninja">
+
+Open **x64 Native Tools Command Prompt for VS 2026** and set up the UWP build environment:
+
+```cmd
+call "%VCINSTALLDIR%Auxiliary\Build\vcvarsall.bat" x64 uwp
+```
+
+Go to the mesa-uwp directory and configure the build:
+
+```cmd
+meson setup build_release --backend=ninja --cross-file uwp-x64.ini --buildtype=release --prefix="C:\mesa_build"
+```
+
+:::caution
+When using Ninja, make sure the UWP compiler environment is loaded before configuring or compiling mesa-uwp.
+:::
+
+  </TabItem>
+</Tabs>
+
+:::note
+If you are going between the Visual Studio and Ninja backends, delete the existing build directory or use a different build directory.
+:::
+
+## 5. Compile mesa-uwp
+
+Once Meson has finished configuring the build, run:
+
+```powershell
+meson compile -C build_release
+```
+
+## 6. Install mesa-uwp
+
+After the build completes, run:
+
+```powershell
+meson install -C build_release
+```
+
+The compiled libraries, headers, and other files will be installed to `C:\mesa_build`, or wherever you set the installation prefix.
+
+### Reporting Issues
+
+If you see any issue specific to UWP or Xbox, please report it on the [mesa-UWP GitHub repository](https://github.com/XboxEmulationHub/mesa-uwp/issues).
