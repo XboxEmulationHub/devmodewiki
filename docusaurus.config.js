@@ -350,8 +350,12 @@ const config = {
                 href: 'https://discord.gg/WCmxvvxHqu',
               },
               {
-                label: 'Revives Community',
-                href: 'https://discord.gg/28SbncgDy5',
+                label: 'Xbox Development Hub',
+                href: 'https://discord.gg/6JkNvWh8YV',
+              },
+              {
+                label: 'Revives Community Server',
+                href: 'https://discord.gg/dcVzMaCJZ4',
               },
               {
                 label: 'GitHub Discussions',
