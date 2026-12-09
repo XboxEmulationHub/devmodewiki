@@ -31,7 +31,3 @@ This command generates static content into the `build` directory and can be serv
 ### Deployment
 
 The wiki uses GitHub Pages as hosting. To deploy to GitHub Pages, simply commit to the `master` branch. GitHub Actions will automatically build and deploy to Pages!
-
-## Status
-
-![Alt](https://repobeats.axiom.co/api/embed/ea7d11f1d221826ab5f8a1ffddaad463a8be1a21.svg "Repobeats analytics image")
