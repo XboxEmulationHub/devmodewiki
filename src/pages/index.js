@@ -1,170 +1,85 @@
-// SPDX-FileCopyrightText: 2025 SternXD
+// SPDX-FileCopyrightText: 2026 SternXD
 // SPDX-License-Identifier: AGPL-3.0
 
-import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
-import HomepageFeatures from '@site/src/components/HomepageFeatures';
+import { faDiscord } from '@fortawesome/free-brands-svg-icons';
+import {
+  faArrowRight,
+  faArrowUpRightFromSquare,
+  faBookOpen,
+  faGamepad,
+} from '@fortawesome/free-solid-svg-icons';
+import Icon from '@site/src/components/Icon';
 
-import Heading from '@theme/Heading';
 import styles from './index.module.css';
 
-function SvgMonitor() {
-  return (
-    <svg
-      className={styles.featureGlyphSvg}
-      viewBox="0 0 24 24"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden
-    >
-      <rect x="2" y="4" width="20" height="13" rx="2" ry="2" />
-      <path d="M8 21h8M12 17v4" />
-    </svg>
-  );
-}
-
-function SvgPlay() {
-  return (
-    <svg
-      className={styles.featureGlyphSvg}
-      viewBox="0 0 24 24"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden
-    >
-      <circle cx="12" cy="12" r="9" />
-      <path d="m10 8 6 4-6 4V8z" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
-function SvgTerminal() {
-  return (
-    <svg
-      className={styles.featureGlyphSvg}
-      viewBox="0 0 24 24"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden
-    >
-      <rect x="3" y="5" width="18" height="14" rx="2" ry="2" />
-      <path d="M8 15l4-5-4-5M13 14h6" />
-    </svg>
-  );
-}
-
-function HomepageHeader() {
-  const {siteConfig} = useDocusaurusContext();
-  return (
-    <header className={clsx('hero hero--primary', styles.heroBanner)}>
-      <div className="container">
-        <Heading as="h1" className="hero__title">
-          {siteConfig.title}
-        </Heading>
-        <p className="hero__subtitle">{siteConfig.tagline}</p>
-        <div className={styles.buttons}>
-          <Link
-            className="button button--secondary button--lg"
-            to="/docs/intro">
-            Get Started!
-          </Link>
-        </div>
-      </div>
-    </header>
-  );
-}
-
-function HomepageContent() {
-  return (
-    <section className={styles.content}>
-      <div className="container">
-        <div className="row">
-          <div className="col col--12">
-            <div className="text--center">
-              <Heading as="h2">Welcome to the wiki for Dev Mode!</Heading>
-
-              <p className="hero__subtitle">
-                Your comprehensive resource for Xbox development, emulation guides, and developer tools.
-                Get started with Xbox Developer Mode, learn to compile emulators, and discover helpful resources for your projects.
-              </p>
-
-              <div className={styles.heroButtons}>
-                <Link
-                  className="button button--primary button--lg"
-                  to="/docs/intro">
-                  Get Started
-                </Link>
-                <Link
-                  className="button button--outline button--lg"
-                  to="/docs/xbox-setup/xbox-developer-mode-setup">
-                  Setup Xbox Dev Mode
-                </Link>
-              </div>
-
-              <div className={styles.features}>
-                <div className="row">
-                  <div className="col col--4">
-                    <div className="text--center">
-                      <div className={styles.featureGlyph}>
-                        <SvgMonitor />
-                      </div>
-                      <Heading as="h4">Xbox Development</Heading>
-                      <p>Complete guides for setting up Xbox Developer Mode and creating UWP applications for Xbox Series S/X and Xbox One consoles.</p>
-                    </div>
-                  </div>
-                  <div className="col col--4">
-                    <div className="text--center">
-                      <div className={styles.featureGlyph}>
-                        <SvgPlay />
-                      </div>
-                      <Heading as="h4">Emulation Guides</Heading>
-                      <p>Step-by-step tutorials for XBSX2, Dolphin, Xenia, and other emulators optimized for Xbox.</p>
-                    </div>
-                  </div>
-                  <div className="col col--4">
-                    <div className="text--center">
-                      <div className={styles.featureGlyph}>
-                        <SvgTerminal />
-                      </div>
-                      <Heading as="h4">Developer Tools</Heading>
-                      <p>Visual Studio setup, compilation guides, and essential tools for Xbox development projects.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className={styles.cta}>
-                <Heading as="h3">Ready to get started?</Heading>
-                <p>
-                  Explore our comprehensive documentation to learn everything you need to know about Xbox development,
-                  emulation, and developer tools. Whether you're new to Xbox development or an experienced developer,
-                  you'll find valuable resources here.
-                </p>
-                <div className={styles.buttons}>
-                  <Link
-                    className="button button--primary button--lg"
-                    to="/docs/emulation/dolphin-guide">
-                    Browse Emulation Guides
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+const discordServers = [
+  { name: 'Xbox Emulation Hub', invite: 'WCmxvvxHqu' },
+  { name: 'Xbox Development Hub', invite: '6JkNvWh8YV' },
+  { name: 'Revives Community Server', invite: 'dcVzMaCJZ4' },
+];
 
 export default function Home() {
-  const {siteConfig} = useDocusaurusContext();
+  const { siteConfig } = useDocusaurusContext();
+
   return (
     <Layout
-      title={`${siteConfig.title}`}
-      description="Your source for developer tools and resources.">
-      <HomepageHeader />
-      <main>
-        <HomepageContent />
-        <HomepageFeatures />
+      title={siteConfig.title}
+      description={siteConfig.tagline}
+      wrapperClassName={styles.homeLayout}>
+      <main className={`container ${styles.home}`}>
+        <header className={styles.header}>
+          <h1>{siteConfig.title}</h1>
+          <p>For Xbox One and Xbox Series X|S.</p>
+        </header>
+
+        <div className={styles.cards}>
+          <Link
+            className={`${styles.card} ${styles.guideCard}`}
+            to="/docs/intro">
+            <h2>
+              <Icon icon={faBookOpen} />
+              Guides
+            </h2>
+            <p>Set up Dev Mode, configure emulators, or build Xbox apps.</p>
+            <span className={styles.action}>
+              <span className={styles.actionLabel}>Browse guides</span>
+              <Icon icon={faArrowRight} />
+            </span>
+          </Link>
+
+          <Link
+            className={styles.card}
+            href="https://emulationrevival.github.io/">
+            <h2>
+              <Icon icon={faGamepad} />
+              Emulation Revival
+            </h2>
+            <p>Emulators, apps, and game ports.</p>
+            <span className={styles.action}>
+              <span className={styles.actionLabel}>Browse the library</span>
+              <Icon icon={faArrowUpRightFromSquare} />
+            </span>
+          </Link>
+
+          <section className={styles.card} aria-labelledby="discord-heading">
+            <h2 id="discord-heading">
+              <Icon icon={faDiscord} />
+              Discord
+            </h2>
+            <ul className={styles.serverList} role="list">
+              {discordServers.map(({ name, invite }) => (
+                <li key={invite}>
+                  <Link href={`https://discord.gg/${invite}`}>
+                    {name} <Icon icon={faArrowUpRightFromSquare} size="0.875em" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
       </main>
     </Layout>
   );
