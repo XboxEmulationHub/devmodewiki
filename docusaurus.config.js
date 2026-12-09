@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2025 SternXD
+// SPDX-FileCopyrightText: 2026 XboxEmulationHub Dev Team
 // SPDX-License-Identifier: AGPL-3.0
 
 // @ts-check
@@ -66,7 +66,7 @@ const config = {
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'SternXD',
+  organizationName: 'XboxEmulationHub',
   projectName: 'devmodewiki',
 
   onBrokenLinks: 'throw',
@@ -107,10 +107,6 @@ const config = {
     {
       tagName: 'meta',
       attributes: { name: 'keywords', content: 'Xbox, Developer Mode, emulation, homebrew, XBSX2, Dolphin, PPSSPP, RetroArch, compilation, setup guide' }
-    },
-    {
-      tagName: 'meta',
-      attributes: { name: 'author', content: 'SternXD' }
     },
     {
       tagName: 'meta',
@@ -165,7 +161,7 @@ const config = {
       ({
         docs: {
           sidebarPath: './sidebars.js',
-          editUrl: 'https://github.com/SternXD/devmodewiki/edit/master/',
+          editUrl: 'https://github.com/XboxEmulationHub/devmodewiki/edit/master/',
           showLastUpdateTime: true,
           showLastUpdateAuthor: true,
           breadcrumbs: true,
@@ -311,7 +307,7 @@ const config = {
             ],
           },
           {
-            href: 'https://github.com/SternXD/devmodewiki',
+            href: 'https://github.com/XboxEmulationHub/devmodewiki',
             label: 'GitHub',
             position: 'right',
           },
@@ -358,7 +354,7 @@ const config = {
               },
               {
                 label: 'GitHub Discussions',
-                href: 'https://github.com/SternXD/devmodewiki/discussions',
+                href: 'https://github.com/XboxEmulationHub/devmodewiki/discussions',
               },
             ],
           },
@@ -375,29 +371,25 @@ const config = {
               },
               {
                 label: 'Report Issues',
-                href: 'https://github.com/SternXD/devmodewiki/issues',
+                href: 'https://github.com/XboxEmulationHub/devmodewiki/issues',
               },
             ],
           },
           {
-            title: 'Social',
+            title: 'Donate',
             items: [
-              {
-                label: 'GitHub',
-                href: 'https://github.com/SternXD',
-              },
-              {
-                label: 'X (Twitter)',
-                href: 'https://x.com/Stern_XD',
-              },
               {
                 label: 'Patreon',
                 href: 'https://www.patreon.com/SternXD',
               },
+              {
+                label: 'Ko-fi',
+                href: 'https://ko-fi.com/stern',
+              },
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} SternXD. Built with <span class="wiki-footer-heart" role="img" aria-label="love"></span> using Docusaurus.`,
+        copyright: `Copyright © ${new Date().getFullYear()} XboxEmulationHub. Built with <span class="wiki-footer-heart" role="img" aria-label="love"></span> using Docusaurus.`,
       },
 
       announcementBar: (() => {

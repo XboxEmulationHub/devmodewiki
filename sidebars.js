@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2025 SternXD
+// SPDX-FileCopyrightText: 2026 XboxEmulationHub Dev Team
 // SPDX-License-Identifier: AGPL-3.0
 
 /**
