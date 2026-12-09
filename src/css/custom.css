@@ -21,6 +21,11 @@
   --ifm-code-font-size: 95%;
   --ifm-heading-color: #1e293b;
   --ifm-font-color-base: #374151;
+  --ifm-footer-background-color: var(--ifm-navbar-background-color);
+  --ifm-footer-color: var(--ifm-footer-link-color);
+  --ifm-footer-link-color: var(--ifm-navbar-link-color);
+  --ifm-footer-padding-vertical: 0.5rem;
+  --ifm-footer-title-color: var(--ifm-heading-color);
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
 

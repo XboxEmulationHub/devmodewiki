@@ -319,7 +319,6 @@ const config = {
         hideOnScroll: true,
       },
       footer: {
-        style: 'dark',
         links: [
           {
             title: 'Documentation',
@@ -398,12 +397,6 @@ const config = {
             ],
           },
         ],
-        logo: {
-          alt: 'Logo',
-          src: 'img/SternXD.png',
-          width: 32,
-          height: 32,
-        },
         copyright: `Copyright © ${new Date().getFullYear()} SternXD. Built with <span class="wiki-footer-heart" role="img" aria-label="love"></span> using Docusaurus.`,
       },
 
