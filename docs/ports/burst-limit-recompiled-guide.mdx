@@ -1,0 +1,142 @@
+---
+title: "DBZ: Burst Limit Recompiled Guide"
+sidebar_position: 8
+description: "A guide for setting up Dragon Ball Z: Burst Limit Recompiled UWP on Xbox dev mode."
+tags:
+  - guides
+  - ports
+  - xbox
+slug: burst-limit-recompiled-uwp-guide
+---
+
+
+### Requirements
+- A **Dragon Ball Z: Burst Limit** Xbox 360 disc image (`.iso`).
+- **Only the US (NTSC-U) version works.** European (PAL) and Japanese versions are not supported.
+- The ISO's filename does not need to include "USA."
+
+### Install the Burst Limit UWP App
+- Install the UWP `.appx` and its `Microsoft.VCLibs.140.00` dependency via the Xbox Device Portal.
+- Make sure the app is set to a **Game** before starting.
+
+### Internal Storage Setup
+- Place your ISO directly in:
+
+```text
+D:\developmentfiles\BurstLimit
+```
+
+### External Storage Setup
+- Place your ISO directly in:
+
+```text
+E:\BurstLimit
+```
+
+### First Launch
+- Launch the app.
+- It finds the `.iso` in that folder, checks the game version, and extracts about 3.3 GB of game files beside the image.
+- The ISO stays unchanged.
+- At the game's title screen, select a storage device to load or create your save.
+
+Game files and mods stay in the folder you chose.
+
+### Xbox Settings
+The initial settings are **1080p**, **60 FPS**, **VSync on**, and **Xbox button icons**. You can change them in Settings.
+
+| Setting | Xbox options |
+| --- | --- |
+| Resolution | 720p, 1080p, 1440p |
+| Frame rate | 30, 60, and higher caps |
+| Button icons | Xbox, PlayStation, Switch |
+
+The Xbox menu omits PC-only options, including 4K and higher resolutions, ultrawide aspect ratios, DLSS and FSR, fullscreen and window size controls, and Discord status.
+
+To open the in-game settings menu during play, press **Back + Start** on the controller. It includes display, graphics, effects, game, and online options.
+
+If you play at 60 FPS or higher, the pause menu, quitting a match, and Training's "Reset Standing Position" all keep working. Online fights are held at 60 FPS so both players run at the same speed.
+
+### Add Mods
+- Create a `mods` folder inside your game folder:
+
+```text
+E:\BurstLimit\mods
+```
+
+or
+
+```text
+D:\developmentfiles\BurstLimit\mods
+```
+
+- Extract each mod into its own folder directly inside `mods`.
+- For example, a Naruto mod should have a path such as:
+
+```text
+E:\BurstLimit\mods\Naruto\mod.toml
+```
+
+- Its `slot.toml`, `PAC`, and `SOUND` folders go inside that same `Naruto` folder.
+- Do not add an extra folder around the individual mods.
+
+Open **Mods** on the app's start screen and switch the mods on before selecting **Play**. Mods are also in the in-game main menu, under Options.
+
+- If you enable an extra character from the in-game Mods menu, **restart the app**.
+- In Versus or Training character select, press **RT** to open the extra character page.
+- The game's own archive is never changed. Mods apply from each file's next load.
+- Online, rooms only match players with the same mods on.
+
+### Texture Packs
+The in-app HD Texture Pack download may be unavailable. To install the pack manually on an external drive:
+
+- Go to **Settings > Graphics > HD pack storage** and choose **External E:**.
+- Place the extracted pack files in:
+
+```text
+E:\BurstLimit\textures\replace
+```
+
+- Turn on **Texture pack**.
+
+PNG and DDS textures are supported. Large packs may take a while to load the first time.
+
+### Character Select Options
+- **RB / LB** pick the form a character starts the match in (Super Saiyan Goku, Final Form Frieza, Perfect Cell, and so on). This works in Versus, Training, and online lobby matches.
+- **Y** (Change Color) also cycles through four hidden Z Chronicles costumes.
+- Three extra Z Chronicles stages (Dying Namek, Wasteland, and Seaside Cliffs) are on the Versus and Training stage select, offline only.
+
+### Training+
+Extra options for **offline Training**. Press **Back** during a Training fight to open the Training+ panel.
+
+| Button | Action |
+| --- | --- |
+| Back | Pause and open the Training+ panel |
+| Back + X | Control the dummy, then start and stop recording |
+| Back + Y | Play the recording slot or stop |
+| Back + A | Reset position right away |
+| Back + B | Cancel the recording or stop playback |
+| Back + LB / RB | Change recording slot |
+
+The panel includes dummy recording and playback (5 saved slots), reversals, guard settings, infinite health and Ki, start forms with an instant restart, Reset Location on the ground or in the sky, and info panels with damage, attack startup, and frame advantage.
+
+### Online Play
+Both players need the **same version** and the same mods.
+
+The game connects to the project's lobby in the background as soon as it starts. No VPN, IP addresses, or port forwarding are needed.
+
+- **Host:** Versus > Online Battle > Player Match > **Create Match**, then pick the rules. Keep **Private Session** off, since turning it on hides the room from the list. Wait in the Session Lobby.
+- **Guest:** Versus > Online Battle > Player Match > **Custom Match**. Leave every search page on **Random**, then pick the host's room.
+- Both players press **Ready!** in the Session Lobby.
+
+When a guest joins, the host picks each player's Health, Attack, Defense, Time Limit, Rounds, and cut-scenes, plus the **Netcode** (Rollback or Classic).
+
+- **Rollback netcode (beta)** is the default. Each side plays its own input right away and the game rewinds when the other player's real input differs. If it gives you trouble, pick **Netcode: Classic** in the Room Rules.
+- **Ranked Match** (Versus > Online Battle > Ranked Match) keeps a Power Level and Grade, with a Leaderboard.
+- Online input delay can be changed in the in-game settings menu under ONLINE.
+
+### Known Limitations
+- The in-app HD Texture Pack download may be unavailable. Use the manual install above.
+- Rollback netcode is a beta and has mostly been tested with two copies on one PC. At a very high ping, a transformation can still slow the fight down for a moment.
+- Some networks may fail to connect online.
+
+---
